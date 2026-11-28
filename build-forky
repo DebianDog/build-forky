@@ -679,8 +679,13 @@ fi
 
 # install .deb packages if existing in /tmp/
 echo -e "\e[0;36mInstall .deb package(s) if existing in /tmp/...\033[0m"
-apt install /tmp/*.deb 2> /dev/null
+#apt install /tmp/*.deb 2> /dev/null
+#rm -f /tmp/*.deb 2> /dev/null
+for i in /tmp/*.deb; do
+apt install $i -y
+done
 rm -f /tmp/*.deb 2> /dev/null
+
 
 ### install the kernel
 echo -e "\e[0;36mInstall the kernel, download and extract\033[0m"
